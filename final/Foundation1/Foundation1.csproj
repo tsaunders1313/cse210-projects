@@ -1,11 +1,97 @@
+using System;
+using System.Collections.Generic;
 
-<Project Sdk="Microsoft.NET.Sdk">
+class Program
+{
+    static void Main(string[] args)
+    {
+        List<Video> videos = new List<Video>();
 
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>disable</Nullable>
-  </PropertyGroup>
+        // Video 1
+        Video video1 = new Video("10 Must-Have Desk Gadgets for 2026", "TechDaily", 745);
+        video1.AddComment(new Comment("AlexM", "That wireless charger at 3:15 looks super clean."));
+        video1.AddComment(new Comment("Sarah_K", "Ordered the mechanical keyboard right after watching!"));
+        video1.AddComment(new Comment("DevGuy99", "Great breakdown, no fluff."));
+        videos.Add(video1);
 
-</Project>
+        // Video 2
+        Video video2 = new Video("Morning Routine & Coffee Setup", "MinimalLiving", 512);
+        video2.AddComment(new Comment("CoffeeLover", "What brand is that espresso grinder?"));
+        video2.AddComment(new Comment("ElenaR", "So relaxing to watch before work."));
+        video2.AddComment(new Comment("J_Miller", "Been using that same mug for two years, highly recommend."));
+        video2.AddComment(new Comment("Samira", "Love the lighting in your kitchen!"));
+        videos.Add(video2);
+
+        // Video 3
+        Video video3 = new Video("Ultralight Backpacking Gear List", "TrailBlazer", 1120);
+        video3.AddComment(new Comment("HikerDan", "Saved me at least 4 pounds on my last trip."));
+        video3.AddComment(new Comment("MountainPeak", "How does that tent hold up in heavy wind?"));
+        video3.AddComment(new Comment("ChloeW", "Best gear review on YouTube right now."));
+        videos.Add(video3);
+
+        // Iterate through the list and display each video's info and comments
+        foreach (Video video in videos)
+        {
+            Console.WriteLine("=========================================");
+            Console.WriteLine($"Title:    {video._title}");
+            Console.WriteLine($"Author:   {video._author}");
+            Console.WriteLine($"Length:   {video._lengthInSeconds} seconds");
+            Console.WriteLine($"Comments: {video.GetCommentCount()}");
+            Console.WriteLine("-----------------------------------------");
+
+            foreach (Comment comment in video.GetComments())
+            {
+                Console.WriteLine($"  - {comment.GetDisplayText()}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+}
+
+public class Video
+{
+    public string _title;
+    public string _author;
+    public int _lengthInSeconds;
+    public List<Comment> _comments = new List<Comment>();
+
+    public Video(string title, string author, int lengthInSeconds)
+    {
+        _title = title;
+        _author = author;
+        _lengthInSeconds = lengthInSeconds;
+    }
+
+    public void AddComment(Comment comment)
+    {
+        _comments.Add(comment);
+    }
+
+    public int GetCommentCount()
+    {
+        return _comments.Count;
+    }
+
+    public List<Comment> GetComments()
+    {
+        return _comments;
+    }
+}
+
+public class Comment
+{
+    public string _commenterName;
+    public string _commentText;
+
+    public Comment(string commenterName, string commentText)
+    {
+        _commenterName = commenterName;
+        _commentText = commentText;
+    }
+
+    public string GetDisplayText()
+    {
+        return $"{_commenterName}: \"{_commentText}\"";
+    }
+}
